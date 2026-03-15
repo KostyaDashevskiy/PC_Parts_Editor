@@ -1,0 +1,36 @@
+name: CI/CD Pipeline
+
+# Запускать при каждом push в ветку main
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+
+    - name: Setup .NET
+      uses: actions/setup-dotnet@v4
+      with:
+        dotnet-version: '10.0.x' # Используем твой .NET 10
+
+    - name: Restore dependencies
+      run: dotnet restore
+
+    # ШАГ ТЕСТИРОВАНИЯ (Требование ЛР3)
+    - name: Run Tests
+      run: dotnet test --no-restore --verbosity normal
+
+    # ШАГ СБОРКИ DOCKER (Требование ЛР2+3)
+    - name: Build Docker Image
+      run: |
+        docker build . -t pc_parts_app:latest \
+        --build-arg DB_NAME=${{ secrets.DB_NAME }} \
+        --build-arg DB_USER=${{ secrets.DB_USER }} \
+        --build-arg DB_PASS=${{ secrets.DB_PASS }}

@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="PC_Parts_Editor/PC_Parts_Editor.csproj" />
+  <Project Path="PC_Parts_Tests/PC_Parts_Tests.csproj" Id="6fe03be7-0e0b-4f11-aaba-9cc866b4866c" />
+</Solution>
